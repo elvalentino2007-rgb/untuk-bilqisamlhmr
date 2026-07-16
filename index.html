@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midnight Elegance Birthday — Bilqis Amelia Humairah</title>
+    <!-- Favicon menggunakan kode HTML SVG inline berkonsep Huruf B mewah -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><defs><radialGradient id=%22glow%22 cx=%2250%%22 cy=%2250%%22 r=%2250%%22 fx=%2250%%22 fy=%2250%%22><stop offset=%220%%22 stop-color=%22%23FFD166%22 stop-opacity=%221%22/><stop offset=%2250%%22 stop-color=%22%237C3AED%22 stop-opacity=%220.5%22/><stop offset=%22100%%22 stop-color=%22%23050816%22 stop-opacity=%220%22/></radialGradient></defs><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23050816%22 stroke=%22%23FFD166%22 stroke-width=%222%22/><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22url(%23glow)%22 opacity=%220.6%22/><text x=%2250%%22 y=%2260%%22 text-anchor=%22middle%22 font-family=%22'Playfair Display', serif%22 font-size=%2245%22 font-weight=%22bold%22 fill=%22%23FFD166%22 filter=%22drop-shadow(0px 0px 5px %23FFD166)%22>B</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Ambience Effects Global -->
+    <div class="aurora-bg"></div>
+    <div class="stars-container" id="starsContainer"></div>
+    <div class="glow-canvas-container">
+        <canvas id="glowCanvas"></canvas>
+    </div>
+
+    <!-- Floating Music Controls -->
+    <div class="music-control" id="musicControlBtn">
+        <svg class="play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="pause-icon hidden" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+    </div>
+    
+    <!-- Fallback Background Audio -->
+    <audio id="bgAudio" loop preload="auto">
+        <source src="assets/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 1. LOADING & COUNTDOWN SCREEN -->
+    <section class="scene active-scene" id="loadingScene">
+        <div class="loading-wrapper" id="loadingWrapper">
+            <h2 class="animate-text-pulse">Preparing something special...</h2>
+            <div class="spinner"></div>
+        </div>
+        <div class="countdown-wrapper hidden" id="countdownWrapper">
+            <h1 class="countdown-number" id="countdownNum">3</h1>
+        </div>
+    </section>
+
+    <!-- 2. MAIN OPENING SCREEN -->
+    <section class="scene hidden-scene" id="openingScene">
+        <div class="glass-card main-hero">
+            <h1 class="glow-text main-title">Happy Birthday</h1>
+            <h2 class="glow-text sub-name-title">Bilqis Amelia Humairah</h2>
+            <p class="subtitle italic-text">"Another beautiful chapter begins today."</p>
+            <button class="btn btn-gold" id="startTransitionBtn">Enter Her World</button>
+        </div>
+    </section>
+
+    <!-- 3. AGE TRANSITION SCREEN -->
+    <section class="scene hidden-scene" id="ageScene">
+        <div class="age-container">
+            <div class="age-number-box" id="ageNumberBox">22</div>
+            <h3 class="age-subtitle hidden" id="ageSubText">Welcome to your 23rd chapter</h3>
+            <button class="btn btn-purple hidden" id="toGiftBtn">Continue ➜</button>
+        </div>
+    </section>
+
+    <!-- 4. GIFT BOX SECTION -->
+    <section class="scene hidden-scene" id="giftScene">
+        <div class="gift-container">
+            <div class="gift-box" id="mainGiftBox">
+                <div class="gift-lid"></div>
+                <div class="gift-body"></div>
+                <div class="gift-ribbon-v"></div>
+                <div class="gift-ribbon-h"></div>
+            </div>
+            <button class="btn btn-gold" id="openGiftBtn">🎁 Open Your Gift</button>
+        </div>
+    </section>
+
+    <!-- 5. LETTER SECTION (TYPING ANIMATION) -->
+    <section class="scene hidden-scene" id="letterScene">
+        <div class="glass-card letter-card">
+            <div class="letter-content" id="letterContent">
+                <!-- Paragraf diisi via JavaScript secara dinamis -->
+            </div>
+            <div class="letter-footer hidden" id="letterFooter">
+                <button class="btn btn-gold" id="toMemoriesBtn">Continue ➜</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. OUR MEMORIES GALLERY SECTION -->
+    <section class="scene hidden-scene" id="memoriesScene">
+        <div class="memories-header">
+            <h2 class="glow-text section-title">📸 Our Memories</h2>
+            <p class="subtitle">"Every picture holds a little piece of our story."</p>
+        </div>
+        
+        <div class="gallery-scroll-container" id="galleryContainer">
+            <!-- 10 Foto Sesuai Spesifikasi -->
+            <div class="gallery-item" data-anim="fade-up">
+                <div class="photo-wrapper">
+                    <img data-src="assets/photo1.jpg" alt="Memory 1" class="lazy-photo">
+                </div>
+                <p class="photo-caption">"One picture,<br>one beautiful memory."</p>
+            </div>
+            <div class="gallery-item" data-anim="zoom-in">
+                <div class="photo-wrapper">
+                    <img data-src="assets/photo2.jpg" alt="Memory 2" class="lazy-photo">
+                </div>
+                <p class="photo-caption">"Some moments<br>deserve to last forever."</p>
+            </div>
+            <div class="gallery-item" data-anim="slide-left">
+                <div class="photo-wrapper">
+                    <img data-src="assets/photo3.jpg" alt="Memory 3" class="lazy-photo">
+                </div>
+                <p class="photo-caption">"You make ordinary days<br>feel a little brighter."</p>
+            </div>
+            <div class="gallery-item" data-anim="slide-right">
+                <div class="photo-wrapper">
+                    <img data-src="assets/photo4.jpg" alt="Memory 4" class="lazy-photo">
+                </div>
+                <p class="photo-caption">"The distance never stopped<br>a good conversation."</p>
+            </div>
+            <div class="gallery-item" data-anim="fade-up">
+                <div class="photo-wrapper">
+                    <img data-src="assets/photo5.jpg" alt="Memory 5" class="lazy-photo">
+                </div>
+                <p class="photo-caption">"A smile worth remembering."</p>
+            </div>
+            <div class="gallery-item" data-anim="zoom-in">
+                <div class="photo-wrapper">
+                    <img data-src="assets/photo6.jpg" alt="Memory 6" class="lazy-photo">
+                </div>
+                <p class="photo-caption">"Every little memory matters."</p>
+            </div>
+            <div class="gallery-item" data-anim="slide-left">
+                <div class="photo-wrapper">
+                    <img data-src="assets/photo7.jpg" alt="Memory 7" class="lazy-photo">
+                </div>
+                <p class="photo-caption">"Thank you<br>for simply being you."</p>
+            </div>
+            <div class="gallery-item" data-anim="slide-right">
+                <div class="photo-wrapper">
+                    <img data-src="assets/photo8.jpg" alt="Memory 8" class="lazy-photo">
+                </div>
+                <p class="photo-caption">"Another chapter,<br>another beautiful year."</p>
+            </div>
+            <div class="gallery-item" data-anim="fade-up">
+                <div class="photo-wrapper">
+                    <img data-src="assets/photo9.jpg" alt="Memory 9" class="lazy-photo">
+                </div>
+                <p class="photo-caption">"The best stories<br>often begin unexpectedly."</p>
+            </div>
+            <div class="gallery-item" data-anim="zoom-in">
+                <div class="photo-wrapper">
+                    <img data-src="assets/photo10.jpg" alt="Memory 10" class="lazy-photo">
+                </div>
+                <p class="photo-caption">"Maybe this is only<br>the beginning."</p>
+            </div>
+        </div>
+
+        <div class="memories-footer hidden" id="memoriesFooter">
+            <p class="fade-in-text">"Before this day comes to an end..."</p>
+            <button class="btn btn-gold btn-glow-active" id="toCakeBtn">✨ One Last Surprise</button>
+        </div>
+    </section>
+
+    <!-- 7. CAKE AND BLOW CANDLE SCREEN -->
+    <section class="scene hidden-scene" id="cakeScene">
+        <div class="cake-world-wrapper">
+            <h2 class="cake-instruction-text" id="wishInstruction">Make a wish...</h2>
+            
+            <!-- Premium CSS Cake Construction -->
+            <div class="cake-container" id="premiumCake">
+                <div class="candle-holder">
+                    <div class="candle" id="mainCandle">
+                        <div class="candle-wick"></div>
+                        <div class="candle-flame" id="candleFlame"></div>
+                        <div class="candle-smoke hidden" id="candleSmoke"></div>
+                        <div class="candle-glow" id="candleGlow"></div>
+                    </div>
+                    <div class="age-text-candle">23</div>
+                </div>
+                
+                <!-- Tier 3 (Top) -->
+                <div class="cake-tier tier-top">
+                    <div class="frosting-glow"></div>
+                    <div class="gold-line"></div>
+                </div>
+                <!-- Tier 2 (Middle) -->
+                <div class="cake-tier tier-mid">
+                    <div class="ribbon-purple"></div>
+                    <div class="gold-line"></div>
+                </div>
+                <!-- Tier 1 (Bottom) -->
+                <div class="cake-tier tier-bottom">
+                    <div class="ribbon-purple"></div>
+                    <div class="gold-line"></div>
+                </div>
+                <div class="cake-plate"></div>
+            </div>
+
+            <button class="btn btn-gold" id="blowCandleBtn">🕯 Blow The Candle</button>
+        </div>
+    </section>
+
+    <!-- 8. FINAL CELEBRATION & GRAND FINALE SCREEN -->
+    <section class="scene hidden-scene" id="finaleScene">
+        <canvas id="fireworksCanvas"></canvas>
+        <div class="finale-wrapper">
+            <div class="glass-card finale-card">
+                <h1 class="glow-text title-large">✨ Happy 23rd Birthday ✨</h1>
+                <h2 class="glow-text sub-name-title">Bilqis Amelia Humairah</h2>
+                
+                <div class="wishes-list">
+                    <p class="wish-item">May every dream find its way to you.</p>
+                    <p class="wish-item">Stay healthy.</p>
+                    <p class="wish-item">Stay happy.</p>
+                    <p class="wish-item">Stay loved.</p>
+                    <p class="wish-item">Stay exactly as wonderful as you are.</p>
+                </div>
+                
+                <div class="heart-signature">❤️</div>
+                <p class="sender-name">— Ikhsan</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Fullscreen untuk Galeri -->
+    <div class="lightbox" id="photoLightbox">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <img class="lightbox-content" id="lightboxImg" alt="Fullscreen View">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
